@@ -90,6 +90,28 @@ def load_json(path: str):
     return file
 
 
+def copy_directories(sources, dests: list) -> None:
+    """
+    Copy directories from source to destinations.
+
+    params
+    ===
+    source: str or path or list of directories.
+
+    dests: list of str, directory of destinations.
+    """
+    if not isinstance(sources, list):
+        sources = [sources]
+
+    for source in sources:
+        for dest in dests:
+            if not dest.exists():
+                shutil.copytree(source, dest)
+                print(f"> Copied {source} to {dest}.")
+
+    return None
+    
+
 def read_json(path: str, names: list) -> None:
     path = make_path(path)
     for name in names:
