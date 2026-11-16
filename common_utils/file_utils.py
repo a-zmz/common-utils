@@ -229,16 +229,28 @@ def write_hdf5(path, df, key="df", mode="w", format="table"):
             "a": append, if file does not exists it is created.
             "r+": similar to "a" but file must exists.
     """
-    df.to_hdf(
-        path_or_buf=path,
-        key=key,
-        mode=mode,
-        format=format,
-        index=False,
-        complevel=9,
-        complib="blosc:lz4hc",
-    )
-    
+    if isinstance(df, dict):
+        for nm, values in df.items():
+            values.to_hdf(
+                path_or_buf=path,
+                key=nm,
+                mode="a",
+                format=format,
+                index=False,
+                complevel=9,
+                complib="blosc:lz4hc",
+            )
+    else:
+        df.to_hdf(
+            path_or_buf=path,
+            key=key,
+            mode=mode,
+            format=format,
+            index=False,
+            complevel=9,
+            complib="blosc:lz4hc",
+        )
+
     print(f'\n>> HDF5 saved to {path}.')
 
     return
