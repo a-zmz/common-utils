@@ -51,7 +51,7 @@ def load_pickle(file_dir: str):
     return data
 
 
-def copy_files(source: str, dests: list, basename: str) -> None:
+def copy_files(source: str, dests: list, basename=None) -> None:
     """
     Copy all files with the same basename from source to destination.
 
@@ -66,7 +66,13 @@ def copy_files(source: str, dests: list, basename: str) -> None:
     source = make_path(source)
 
     # find all files with the same basename in source dir
-    files = filter(lambda name: name.startswith(basename), os.listdir(source))
+    if source.is_file():
+        files = [source.name]
+        source = source.parent
+    else:
+        files = filter(
+            lambda name: name.startswith(basename), os.listdir(source)
+        )
 
     # if dests not a list then make it one
     dests = dests if isinstance(dests, list) else [dests]
@@ -81,8 +87,10 @@ def copy_files(source: str, dests: list, basename: str) -> None:
                 shutil.copy2(source / file, dest)
                 print(f"> Copied {file} to {dest}.")
             else:
-                #print("already copied, next")
                 continue
+
+    return None
+
 
 def load_json(path: str):
     file = json.load(open(path, mode="r"))
