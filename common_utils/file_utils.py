@@ -198,11 +198,24 @@ def read_hdf5(path, key="df"):
     pandas.DataFrame : The dataframe stored within the hdf5 file under the name 'df'.
 
     """
-    df = pd.read_hdf(
-        path_or_buf=path,
-        key=key,
-        index_col=None,
-    )
+    try:
+        df = pd.read_hdf(
+            path_or_buf=path,
+            key=key,
+            index_col=None,
+        )
+    except (KeyError, ValueError):
+        df = {}
+        with pd.HDFStore(path, "r") as store:
+            for key in store.keys():
+                parts = key.lstrip("/").split("/")
+
+                if len(parts) == 1:
+                    df[parts[0]] = store[key]
+                elif len(parts) == 2:
+                    prefix, nm = parts[0], "/".join(parts[1:])
+                    df.setdefault(prefix, {})[nm] = store[key]
+
     return df
 
 
