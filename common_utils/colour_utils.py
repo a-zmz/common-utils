@@ -150,15 +150,17 @@ cmap_names = ["cubehelix", "cmo.thermal_r_i", "cmo.oxy", "cmo.dense_i",
 # NOTE: by paul tol from https://sronpersonalpages.nl/~pault/
 bright = ["#4477AA", "#EE6677", "#228833", "#CCBB44", "#66CCEE", "#AA3377",
           "#BBBBBB"]
-high_contrast = ["#004488", "#DDAA33", "#BB5566"]
-med_contrast = ["#6699CC", "#004488", "#EECC66", "#994455", "#997700",
-                "#EE99AA"]
+high_contrast = ["#FFFFFF", "#004488", "#DDAA33", "#BB5566", "#000000"]
+med_contrast = ["#FFFFFF", "#6699CC", "#004488", "#EECC66", "#994455",
+                "#997700", "#EE99AA", "#000000"]
 vibrant = ["#EE7733", "#0077BB", "#33BBEE", "#EE3377", "#CC3311", "#009988",
            "#BBBBBB"]
 muted = ["#CC6677", "#332288", "#DDCC77", "#117733", "#88CCEE", "#882255",
-         "#44AA99", "#999933", "#AA4499"]
-pale = ["#BBCCEE", "#CCEEFF", "#CCDDAA", "#EEEEBB", "#FFCCCC", "#DDDDDD"]
-darker = ["#222255", "#225555", "#225522", "#666633", "#663333", "#555555"]
+         "#44AA99", "#999933", "#AA4499", "#DDDDDD"]
+pale = ["#AACCEE", "#CCEEFF", "#BBDDBB", "#EEEEBB", "#FFBBCC", "#EEBBDD",
+        "#DDDDDD"]
+darker = ["#4477BB", "#CC4466", "#228833", "#2255AA", "#993366", "#006644",
+          "#117788", "#882288", "#BB4488", "#775500", "#444444"]
 lighter = ["#77AADD", "#EE8866", "#EEDD88", "#FFAABB", "#99DDFF", "#44BB99",
            "#BBCC33", "#AAAA00", "#DDDDDD"]
 # divergent
