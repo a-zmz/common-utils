@@ -75,7 +75,7 @@ synology = "~/synology/arthur/"
 # meta
 oestrus_meta = "~/w/arthur/JSONs/"
 # generic/standard meta file for vr
-standard_vr_meta_dir = "~/interim/virmen_data/az_standard_meta.csv"
+standard_vr_meta_dir = "~/interim/behaviour/virmen_data/az_standard_meta.csv"
 
 # histology
 #hist_dir = "/home/amz/datastore/arthur/data/histology/" # raw & processed
