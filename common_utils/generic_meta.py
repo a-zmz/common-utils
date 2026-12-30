@@ -71,6 +71,7 @@ server_w = "~/w/arthur/"
 server_v = "~/v/arthur/"
 datastore = "~/datastore/arthur/"
 synology = "~/synology/arthur/"
+external = "/media/amz/az_backup/"
 
 # meta
 oestrus_meta = "~/w/arthur/JSONs/"
